@@ -1,29 +1,43 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mousemove event</title>
-    <!-- 1. Reset CSS : 브라우저 기본 스타일 초기화 -->
-    <link rel="stylesheet" href="./style/reset.css" />
-    <!-- 2. Main CSS : 우리가 작성한 디자인 적용 -->
-    <link rel="stylesheet" href="./style/style.css" />
-    <!-- 3. jQuery Library : jQuery CDN 연결-->
-    <script
-      src="https://code.jquery.com/jquery-4.0.0.min.js"
-      integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao="
-      crossorigin="anonymous"
-    ></script>
-    <!-- 4. My JavaScript : 우리가 작성한 스크립트 코드 연결 -->
-    <script src="./js/script.js" defer></script>
-  </head>
-  <body>
-    <!-- 마우스 좌표를 통한 이미지 움직임 조정 -->
-    <img class="bg-img" src="./assets/bg.jpg" />
-    <img class="cat-img" src="./assets/cat.png" />
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 웹프로그래밍 과제전</title>
+  <meta name="description" content="명지대학교 인공지능·소프트웨어융합대학 디지털콘텐츠디자인학과 2026년도 2학기 웹프로그래밍 수업 작품 35편">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="course"><span>명지대학교 인공지능·소프트웨어융합대학 디지털콘텐츠디자인학과</span><span class="term">2026년도 2학기</span></p>
+    <h1>웹프로그래밍 <span>과제전</span></h1>
+    <p class="lead"><span>이번 온라인 전시에서는 학생 35명이 한 학기 동안 웹 프로그래밍을 배우고 AI를 활용해 만든 인터랙티브 웹 포스터를 소개합니다.</span>
+      <span>마음에 드는 작품을 선택하고, 클릭과 스크롤에 따라 달라지는 화면을 즐겨 보세요.</span></p>
+  </header>
 
-    <!-- 마우스 X,Y 좌표값으로 박스 조정 -->
-    <!-- <div id="status"></div>
-    <div class="box"></div> -->
-  </body>
+  <section class="tools" aria-label="작품 찾기">
+    <div class="total">작품 <strong id="count" aria-live="polite">35</strong></div>
+    <label class="search">
+      <span class="sr">이름 또는 작품명 검색</span>
+      <input id="q" type="search" placeholder="이름 또는 작품명 검색" autocomplete="off">
+    </label>
+    <div class="sort" role="group" aria-label="정렬">
+      <button type="button" data-sort="name" aria-pressed="false">가나다순</button>
+      <button type="button" data-sort="random" aria-pressed="true">무작위</button>
+    </div>
+  </section>
+
+  <main>
+    <ul id="grid" class="grid"></ul>
+    <p id="empty" class="empty" hidden>일치하는 작품이 없습니다. 이름을 다시 확인해 보세요.</p>
+  </main>
+
+  <footer>
+    <p>각 작품의 저작권은 해당 학생에게 있습니다.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
 </html>
